@@ -1,0 +1,48 @@
+<?php
+/** @var \Murada\CmsCategoryProducts\Block\CategoryProducts $block */
+$products = $block->getProductCollection();
+?>
+
+<?php if (count($products)): ?>
+<div class="category-products-grid">
+    <div class="products wrapper grid products-grid">
+        <ol class="products list items product-items">
+            <?php foreach ($products as $_product): ?>
+                <li class="item product product-item">
+                    <div class="product-item-info">
+                        <a href="<?= $_product->getProductUrl() ?>" class="product-item-photo">
+                            <img src="<?= $block->getUrl('pub/media/catalog/product') . $_product->getSmallImage() ?>"
+                                 alt="<?= $_product->getName() ?>" width="150"/>
+                        </a>
+                        <div class="product details product-item-details">
+                            <strong class="product name product-item-name">
+                                <a href="<?= $_product->getProductUrl() ?>">
+                                    <?= $block->escapeHtml($_product->getName()) ?>
+                                </a>
+                            </strong>
+                            <div class="price-box">
+                                <?= $block->getLayout()
+                                          ->createBlock(\Magento\Framework\Pricing\Render::class)
+                                          ->setData('price_render_handle', 'catalog_product_prices')
+                                          ->setData('price_type_code', 'final_price')
+                                          ->setData('entity', $_product)
+                                          ->setData('zone', \Magento\Framework\Pricing\Render::ZONE_ITEM_LIST)
+                                          ->toHtml(); ?>
+                            </div>
+                            <div class="actions">
+                                <form data-role="tocart-form" action="<?= $block->getAddToCartUrl($_product) ?>" method="post">
+                                    <button type="submit" class="action tocart primary">
+                                        <span><?= __('Add to Cart') ?></span>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+    </div>
+</div>
+<?php else: ?>
+    <p><?= __('No products found in this category.') ?></p>
+<?php endif; ?>
