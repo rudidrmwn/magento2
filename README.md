@@ -3,15 +3,14 @@
 
 ## ✨ Features
 
-- **PunchOutDemo** - Drag and drop multiple image upload
-- **Category Optimizer** - Responsive grid layout for optimal viewing
-- **PunchOut Session** - Like, comment, and share photos
-- **Cms Category Products** - Personalized profiles with photo collections
+- **PunchOutDemo** Create a simple module with namespace Murada/PunchoutDemo that returns a JSON response at /punchout/test.
+- **Category Optimizer** Code how to efficiently display products from a category with >1 million SKUs (indexing, caching, etc.)
+- **PunchOut Session** Create an endpoint /punchout/session that accepts a sample PunchOutSetupRequest XML and responds with a JSON session token.
+- **Cms Category Products** Build a CMS block that displays products from one category in a grid (name, price, Add to Cart button).
 
 ## 🚀 Tech Stack
 
-- **Frontend**: React.js, Tailwind CSS
-- **Backend**: Node.js, Express.js
+- **Programing Language**: PHP
 - **Database**: MariaDB
   
 ## 📦 Installation
