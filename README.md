@@ -1,4 +1,4 @@
-# MAGENTO 2.4.8 📸
+# MAGENTO 2.4.8 
 
 
 ## ✨ Features
@@ -17,8 +17,8 @@
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/rudidrmwn/photoshare.git
-   cd photoshare
+   git clone https://github.com/rudidrmwn/magento2.git
+   cd magento2
    ```
 2. ** Composer Install **
    ```bash
